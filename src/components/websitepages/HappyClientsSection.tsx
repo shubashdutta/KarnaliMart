@@ -3,9 +3,9 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
-const FIRST_REVIEW_VIDEO_URL = "/assets/video/woman_reviewing.mp4";
+const Third_REVIEW_VIDEO_URL = "/assets/video/woman_reviewing.mp4";
 const Second_REVIEW_VIDEO_URL = "/assets/video/women2 (1).mp4";
-const Third_REVIEW_VIDEO_URL = "/assets/video/women2 (2).mp4";
+const FIRST_REVIEW_VIDEO_URL = "/assets/video/women2 (2).mp4";
 
 export interface VideoStoryItem {
   id: string;
