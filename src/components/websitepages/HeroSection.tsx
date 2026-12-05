@@ -279,11 +279,12 @@ const getMediaSrc = (src: string | StaticImageData) =>
 
 const HeroSection = () => {
   const [current, setCurrent] = useState(0);
-  const [parallaxY, setParallaxY] = useState(0);
   const [isMuted, setIsMuted] = useState(true);
   const [isPaused, setIsPaused] = useState(false);
 
   const sectionRef = useRef<HTMLElement | null>(null);
+  const parallaxRef = useRef<HTMLDivElement | null>(null);
+  const parallaxYRef = useRef(0);
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
   const activeSlide = HERO_SLIDES[current] ?? HERO_SLIDES[0];
@@ -318,7 +319,11 @@ const HeroSection = () => {
           Math.max((windowHeight - rect.top) / (windowHeight + rect.height), 0),
           1,
         );
-        setParallaxY((progress - 0.5) * 24);
+        const parallaxY = (progress - 0.5) * 24;
+        parallaxYRef.current = parallaxY;
+        if (parallaxRef.current) {
+          parallaxRef.current.style.transform = `translate3d(0, ${parallaxY}px, 0) scale(1.03)`;
+        }
       }
     };
 
@@ -334,7 +339,7 @@ const HeroSection = () => {
 
     return () => {
       if (frameId !== null) {
-        window.cancelAnimationFrame(updateParallax);
+        window.cancelAnimationFrame(frameId);
       }
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
@@ -389,21 +394,22 @@ const HeroSection = () => {
       >
         {isImageSlide ? (
           <img
-            key={mediaSrc}
             src={mediaSrc}
             alt={activeSlide.alt}
             className="block h-full w-full object-fill object-center [-webkit-mask-image:none] [mask-image:none]"
           />
         ) : (
           <div
-            style={{
-              transform: `translate3d(0, ${parallaxY}px, 0) scale(1.03)`,
+            ref={(element) => {
+              parallaxRef.current = element;
+              if (element) {
+                element.style.transform = `translate3d(0, ${parallaxYRef.current}px, 0) scale(1.03)`;
+              }
             }}
             className="h-full w-full transition-transform duration-200 ease-out will-change-transform"
           >
             <video
               ref={videoRef}
-              key={mediaSrc}
               src={mediaSrc}
               poster={activeSlide.poster}
               autoPlay

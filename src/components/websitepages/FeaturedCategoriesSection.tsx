@@ -17,6 +17,7 @@ import {
   Check,
 } from "lucide-react";
 import Image from "next/image";
+import { getProductDetailHref } from "../common/productLinks";
 
 const IMG = {
   brownRice:
@@ -542,6 +543,7 @@ const FeaturedCategoriesSection = ({
   const [activeId, setActiveId] = useState<string>(categories[0].id);
   const [categoryNonce, setCategoryNonce] = useState<number>(0);
   const [hasEntered, setHasEntered] = useState<boolean>(false);
+  const hasEnteredRef = useRef(false);
   const [wishlistIds, setWishlistIds] = useState<string[]>([]);
   const [addedProductId, setAddedProductId] = useState<string | null>(null);
 
@@ -570,7 +572,8 @@ const FeaturedCategoriesSection = ({
       const arrival = Math.max(0, Math.min(rawArrival, 1));
       const easedArrival = 1 - Math.pow(1 - arrival, 2.4);
 
-      if (arrival > 0.08) {
+      if (arrival > 0.08 && !hasEnteredRef.current) {
+        hasEnteredRef.current = true;
         setHasEntered(true);
       }
 
@@ -739,7 +742,6 @@ const FeaturedCategoriesSection = ({
         {/* 5-COLUMN PRODUCT GRID WITH PARALLAX DEPTH */}
         <div ref={gridRef} className="will-change-transform">
           <div
-            key={`grid-${activeCategory.id}-${categoryNonce}-${hasEntered ? "entered" : "waiting"}`}
             className={`grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 ${
               hasEntered
                 ? "animate__animated animate__fadeInUp animate__faster"
@@ -791,7 +793,7 @@ const FeaturedCategoriesSection = ({
                       </button>
 
                       <Link
-                        href={product.href}
+                        href={getProductDetailHref(product.href, product.id)}
                         className="relative block h-full w-full"
                       >
                         <Image
@@ -806,7 +808,9 @@ const FeaturedCategoriesSection = ({
 
                     {/* Product Title & Nepali Name */}
                     <div className="mt-3 px-1">
-                      <Link href={product.href}>
+                      <Link
+                        href={getProductDetailHref(product.href, product.id)}
+                      >
                         <h3 className="line-clamp-2 text-[15px] font-extrabold leading-snug tracking-tight text-[#1E3A1E] transition-colors group-hover:text-[#064e3b]">
                           {product.title}
                         </h3>
