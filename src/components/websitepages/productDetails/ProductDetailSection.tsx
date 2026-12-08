@@ -51,7 +51,6 @@ const DEFAULT_PRODUCT: ProductDetailData = {
     "Naturally rich in fiber, antioxidants & minerals",
     "Naturally rich in fiber, antioxidants & minerals",
     "Naturally rich in fiber, antioxidants & minerals",
-    "Naturally rich in fiber, antioxidants & minerals",
   ],
   images: [grainImg, kitchenImg, grainImg, kitchenImg],
   packs: [
