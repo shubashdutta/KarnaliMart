@@ -9,7 +9,12 @@ export interface NutritionMetric {
 }
 
 export interface ProductInformationData {
+  productName?: string;
+  origin?: string;
   servingBasis?: string;
+  kcal?: string;
+  protein?: string;
+  fiber?: string;
   nutritionRows?: NutritionMetric[];
 }
 
@@ -28,10 +33,34 @@ interface ProductInformationProps {
 
 export default function ProductInformation({ data }: ProductInformationProps) {
   const servingBasis = data?.servingBasis ?? "Per 100g dry weight";
-  const rows = data?.nutritionRows ?? DEFAULT_NUTRITION;
+  const rows =
+    data?.nutritionRows ??
+    DEFAULT_NUTRITION.map((row) => {
+      if (row.label === "Energy" && data?.kcal) {
+        return { ...row, value: data.kcal };
+      }
+      if (row.label === "Protein" && data?.protein) {
+        return { ...row, value: data.protein };
+      }
+      if (row.label === "Dietary Fiber" && data?.fiber) {
+        return { ...row, value: data.fiber };
+      }
+      return row;
+    });
 
   return (
     <div className="w-full rounded-xl border border-[#DCEAD9] bg-[#F5F9F6]/70 px-4 py-3 text-[#143625] sm:px-6 sm:py-4">
+      {(data?.productName || data?.origin) && (
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#143625]/75">
+          {data?.productName && (
+            <span className="font-semibold text-[#143625]">
+              {data.productName}
+            </span>
+          )}
+          {data?.origin && <span>Origin: {data.origin}</span>}
+        </div>
+      )}
+
       <div className="flex items-center justify-between border-b-2 border-[#143625] pb-2">
         <span className="text-xs font-bold uppercase tracking-wider text-[#143625] sm:text-sm">
           Nutrition ({servingBasis})

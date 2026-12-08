@@ -25,8 +25,8 @@ export default function ProductTabs() {
       child: (
         <ProductInformation
           data={{
-            productName: "Test",
-            origin: "product.origin",
+            productName: "Jumli Marsi Organic Red Rice",
+            origin: "Jumla Valley, Karnali (2,600m+)",
             servingBasis: "Per 100g dry weight",
             kcal: "352 kcal",
             protein: "8.6 g",
