@@ -8,6 +8,7 @@ import PromoBannersSection from "@/src/components/websitepages/PromoBannersSecti
 import RealFoodParallaxSection from "@/src/components/websitepages/RealFoodParallaxSection";
 import ShopByConcernSection from "@/src/components/websitepages/ShopByConcernSection";
 import TasteDifferenceSection from "@/src/components/websitepages/TasteDifferenceSection";
+import "react-inner-image-zoom/lib/styles.min.css";
 
 export default function HomePage() {
   return (
