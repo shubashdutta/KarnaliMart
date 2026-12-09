@@ -3,6 +3,7 @@ import { Mona_Sans } from "next/font/google";
 import "./globals.css";
 import NavBar from "@/src/components/websitepages/NavBar";
 import Footer from "@/src/components/websitepages/Footer";
+import QueryProvider from "@/src/providers/QueryProvider";
 
 const monaSans = Mona_Sans({
   weight: ["400", "500", "600", "700", "800"],
@@ -38,10 +39,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${monaSans.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col font-sans">
-        <NavBar />
-        {children}
+        <QueryProvider>
+          <NavBar />
+          {children}
 
-        <Footer />
+          <Footer />
+        </QueryProvider>
       </body>
     </html>
   );

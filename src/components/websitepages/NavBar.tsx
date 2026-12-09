@@ -1,218 +1,12 @@
-// // "use client";
-
-// // import Image from "next/image";
-// // import Link from "next/link";
-// // import React, { useState } from "react";
-// // import { ChevronDown, MapPin, Menu, User, X } from "lucide-react";
-
-// // import Logo from "@/public/assets/images/WhiteLogo.png";
-
-// // type SubMenuItem = {
-// //   label: string;
-// //   link: string;
-// // };
-
-// // type NavItem = {
-// //   label: string;
-// //   link: string;
-// //   subMenu?: SubMenuItem[];
-// // };
-
-// // const navList:= [
-// //   {
-// //     label: "Products",
-// //     link: "/products",
-// //     subMenu: [
-// //       { label: "Daily Food", link: "/products?category=daily-food",subChild:[
-// //     {subLabel:"suble",link:"/sub "},
-// //     {subLabel:"suble",link:"/sub "},
-// //     {subLabel:"suble",link:"/sub "},
-// //     {subLabel:"suble",link:"/sub "}
-// //     {subLabel:"suble",link:"/sub "}
-// //       ] },
-// //       { label: "Organic Grains & Pulses", link: "/products?category=grains" },
-// //       { label: "Himalayan Herbs & Spices", link: "/products?category=spices" },
-// //       { label: "Pure Ghee & Honey", link: "/products?category=ghee-honey" },
-// //     ],
-// //   },
-// //   {
-// //     label: "About us",
-// //     link: "/about-us",
-// //   },
-// //   {
-// //     label: "Contact us",
-// //     link: "/contact-us",
-// //   },
-// // ];
-
-// // const NavBar = () => {
-// //   const [mobileOpen, setMobileOpen] = useState(false);
-// //   const [mobileSubOpen, setMobileSubOpen] = useState(false);
-
-// //   return (
-// //     <header className="absolute inset-x-0 top-0 z-30 w-full bg-gradient-to-b from-black/55 via-black/25 to-transparent">
-// //       <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-8">
-// //         {/* Brand Logo */}
-// //         <Link href="/" className="flex shrink-0 items-center">
-// //           <Image
-// //             src={Logo}
-// //             alt="Karnali Mart Logo"
-// //             priority
-// //             className="h-auto w-28 sm:w-32"
-// //           />
-// //         </Link>
-
-// //         {/* Desktop Navigation Links */}
-// //         <ul className="hidden items-center gap-8 md:flex">
-// //           {navList.map((item) => (
-// //             <li key={item.label} className="group relative">
-// //               <Link
-// //                 href={item.link}
-// //                 className="flex items-center gap-1.5 py-2 text-sm font-medium tracking-wide text-white/95 transition hover:text-amber-300"
-// //               >
-// //                 <span>{item.label}</span>
-// //                 {item.subMenu && (
-// //                   <ChevronDown className="h-4 w-4 transition-transform duration-200 group-hover:rotate-180" />
-// //                 )}
-// //               </Link>
-
-// //               {/* Dropdown Menu */}
-// //               {item.subMenu && (
-// //                 <div className="invisible absolute left-0 top-full pt-2 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100">
-// //                   <ul className="w-56 overflow-hidden rounded-xl border border-white/15 bg-[#094a25]/95 p-1.5 shadow-xl backdrop-blur-md">
-// //                     {item.subMenu.map((sub) => (
-// //                       <li key={sub.label}>
-// //                         <Link
-// //                           href={sub.link}
-// //                           className="block rounded-lg px-3.5 py-2 text-sm text-white/90 transition hover:bg-white/10 hover:text-amber-300"
-// //                         >
-// //                           {sub.label}
-// //                         </Link>
-// //                       </li>
-// //                     ))}
-// //                   </ul>
-// //                 </div>
-// //               )}
-// //             </li>
-// //           ))}
-// //         </ul>
-
-// //         {/* Right Actions: Delivery & Login */}
-// //         <div className="hidden items-center gap-3 md:flex">
-// //           <button
-// //             type="button"
-// //             className="flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-md transition hover:border-amber-300/60 hover:bg-white/20"
-// //           >
-// //             <MapPin className="h-3.5 w-3.5 text-amber-300" />
-// //             <span>Delivery</span>
-// //           </button>
-
-// //           <Link
-// //             href="/login"
-// //             className="flex items-center gap-1.5 rounded-full bg-amber-400 px-4 py-1.5 text-xs font-semibold text-emerald-950 shadow-sm transition hover:bg-amber-300"
-// //           >
-// //             <User className="h-3.5 w-3.5" />
-// //             <span>Login</span>
-// //           </Link>
-// //         </div>
-
-// //         {/* Mobile Hamburger Toggle */}
-// //         <button
-// //           type="button"
-// //           onClick={() => setMobileOpen((prev) => !prev)}
-// //           aria-label="Toggle Menu"
-// //           className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/20 bg-black/25 text-white backdrop-blur-md md:hidden"
-// //         >
-// //           {mobileOpen ? (
-// //             <X className="h-5 w-5" />
-// //           ) : (
-// //             <Menu className="h-5 w-5" />
-// //           )}
-// //         </button>
-// //       </nav>
-
-// //       {/* Mobile Drawer */}
-// //       {mobileOpen && (
-// //         <div className="mx-4 mt-1 rounded-2xl border border-white/15 bg-[#084723]/95 p-4 text-white shadow-2xl backdrop-blur-lg md:hidden">
-// //           <ul className="space-y-2">
-// //             {navList.map((item) => (
-// //               <li key={item.label}>
-// //                 {item.subMenu ? (
-// //                   <div>
-// //                     <button
-// //                       type="button"
-// //                       onClick={() => setMobileSubOpen((prev) => !prev)}
-// //                       className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-sm font-medium hover:bg-white/10"
-// //                     >
-// //                       <span>{item.label}</span>
-// //                       <ChevronDown
-// //                         className={`h-4 w-4 transition-transform ${
-// //                           mobileSubOpen ? "rotate-180" : ""
-// //                         }`}
-// //                       />
-// //                     </button>
-// //                     {mobileSubOpen && (
-// //                       <ul className="mt-1 space-y-1 pl-4">
-// //                         {item.subMenu.map((sub) => (
-// //                           <li key={sub.label}>
-// //                             <Link
-// //                               href={sub.link}
-// //                               onClick={() => setMobileOpen(false)}
-// //                               className="block rounded-lg px-3 py-1.5 text-xs text-white/85 hover:bg-white/10 hover:text-amber-300"
-// //                             >
-// //                               {sub.label}
-// //                             </Link>
-// //                           </li>
-// //                         ))}
-// //                       </ul>
-// //                     )}
-// //                   </div>
-// //                 ) : (
-// //                   <Link
-// //                     href={item.link}
-// //                     onClick={() => setMobileOpen(false)}
-// //                     className="block rounded-lg px-3 py-2 text-sm font-medium hover:bg-white/10"
-// //                   >
-// //                     {item.label}
-// //                   </Link>
-// //                 )}
-// //               </li>
-// //             ))}
-// //           </ul>
-
-// //           <div className="mt-4 flex items-center gap-2 border-t border-white/15 pt-3">
-// //             <button
-// //               type="button"
-// //               className="flex flex-1 items-center justify-center gap-1.5 rounded-full border border-white/25 bg-white/10 py-2 text-xs font-medium text-white"
-// //             >
-// //               <MapPin className="h-3.5 w-3.5 text-amber-300" />
-// //               <span>Delivery</span>
-// //             </button>
-// //             <Link
-// //               href="/login"
-// //               onClick={() => setMobileOpen(false)}
-// //               className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-amber-400 py-2 text-xs font-semibold text-emerald-950"
-// //             >
-// //               <User className="h-3.5 w-3.5" />
-// //               <span>Login</span>
-// //             </Link>
-// //           </div>
-// //         </div>
-// //       )}
-// //     </header>
-// //   );
-// // };
-
-// // export default NavBar;
-
 // "use client";
 
 // import Image from "next/image";
 // import Link from "next/link";
-// import React, { useState } from "react";
+// import React, { useEffect, useState } from "react";
 // import { ChevronDown, ChevronRight, MapPin, Menu, User, X } from "lucide-react";
 
 // import Logo from "@/public/assets/images/WhiteLogo.png";
+// import { useGetServiceList } from "@/src/hooks/useCategory";
 
 // type SubChildItem = {
 //   label: string;
@@ -329,15 +123,32 @@
 // ];
 
 // const NavBar = () => {
+//   const [scrolled, setScrolled] = useState(false);
 //   const [mobileOpen, setMobileOpen] = useState(false);
 //   const [openParent, setOpenParent] = useState<string | null>(null);
 //   const [activeSubIndex, setActiveSubIndex] = useState(0);
 //   const [openMobileSub, setOpenMobileSub] = useState<string | null>(null);
+//   const { data } = useGetServiceList();
+//   console.log("🚀 ~ NavTab ~ data:", data);
+
+//   useEffect(() => {
+//     const onScroll = () => {
+//       setScrolled(window.scrollY > 12);
+//     };
+
+//     onScroll();
+//     window.addEventListener("scroll", onScroll, { passive: true });
+//     return () => window.removeEventListener("scroll", onScroll);
+//   }, []);
 
 //   return (
 //     <header
 //       onMouseLeave={() => setOpenParent(null)}
-//       className="absolute inset-x-0 top-0 z-30 w-full bg-gradient-to-b from-black/55 via-black/25 to-transparent"
+//       className={`fixed inset-x-0 top-0 z-50 w-full transition-all duration-300 ${
+//         scrolled || mobileOpen || openParent
+//           ? "border-b border-white/15 bg-[#084723]/95 shadow-lg backdrop-blur-xl"
+//           : "bg-gradient-to-b from-black/55 via-black/25 to-transparent"
+//       }`}
 //     >
 //       <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-8">
 //         {/* Brand Logo */}
@@ -436,7 +247,7 @@
 //         return (
 //           <div
 //             key={`${item.label}-mega`}
-//             className="mx-auto hidden max-w-5xl px-4 sm:px-8 md:block"
+//             className="mx-auto hidden max-w-5xl px-4 pb-4 sm:px-8 md:block"
 //           >
 //             <div className="grid grid-cols-12 overflow-hidden rounded-2xl border border-white/15 bg-[#084723]/95 text-white shadow-2xl backdrop-blur-xl">
 //               {/* Left Column: Child Categories (subMenu) */}
@@ -518,7 +329,7 @@
 
 //       {/* Mobile Drawer with 3-Level Accordion */}
 //       {mobileOpen && (
-//         <div className="mx-4 mt-1 rounded-2xl border border-white/15 bg-[#084723]/95 p-4 text-white shadow-2xl backdrop-blur-lg md:hidden">
+//         <div className="mx-4 mb-3 mt-1 rounded-2xl border border-white/15 bg-[#084723]/95 p-4 text-white shadow-2xl backdrop-blur-lg md:hidden">
 //           <ul className="space-y-2">
 //             {navList.map((item) => (
 //               <li key={item.label}>
@@ -640,22 +451,26 @@
 // };
 
 // export default NavBar;
-
 "use client";
 
 import Image from "next/image";
 import Link from "next/link";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { ChevronDown, ChevronRight, MapPin, Menu, User, X } from "lucide-react";
 
 import Logo from "@/public/assets/images/WhiteLogo.png";
+import { useGetServiceList } from "@/src/hooks/useCategory";
 
 type SubChildItem = {
+  id: string;
+  slug: string;
   label: string;
   link: string;
 };
 
 type SubMenuItem = {
+  id: string;
+  slug: string;
   label: string;
   link: string;
   subChild?: SubChildItem[];
@@ -667,102 +482,163 @@ type NavItem = {
   subMenu?: SubMenuItem[];
 };
 
-const navList: NavItem[] = [
+type ApiCategoryNode = {
+  id: string;
+  name: string;
+  slug: string;
+  status?: string;
+  children?: ApiCategoryNode[];
+};
+
+const fallbackProductSubMenu: SubMenuItem[] = [
   {
-    label: "Products",
-    link: "/products",
-    subMenu: [
+    id: "daily-food",
+    slug: "daily-food",
+    label: "Daily Food",
+    link: "/category/daily-food",
+    subChild: [
       {
-        label: "Daily Food",
-        link: "/products?category=daily-food",
-        subChild: [
-          {
-            label: "Champa & Sattu",
-            link: "/products?category=daily-food&item=champa-sattu",
-          },
-          {
-            label: "Himalayan Rice & Chiura",
-            link: "/products?category=daily-food&item=rice-chiura",
-          },
-          {
-            label: "Organic Flour & Atta",
-            link: "/products?category=daily-food&item=flour",
-          },
-          {
-            label: "Traditional Snacks",
-            link: "/products?category=daily-food&item=snacks",
-          },
-          {
-            label: "Breakfast Combos",
-            link: "/products?category=daily-food&item=breakfast",
-          },
-        ],
+        id: "champa-sattu",
+        slug: "champa-sattu",
+        label: "Champa & Sattu",
+        link: "/category/champa-sattu",
       },
       {
-        label: "Organic Grains & Pulses",
-        link: "/products?category=grains",
-        subChild: [
-          {
-            label: "Black & Red Lentils",
-            link: "/products?category=grains&item=lentils",
-          },
-          {
-            label: "Highland Beans (Simi)",
-            link: "/products?category=grains&item=beans",
-          },
-          {
-            label: "Kodo (Finger Millet)",
-            link: "/products?category=grains&item=kodo",
-          },
-          {
-            label: "Buckwheat (Fapar)",
-            link: "/products?category=grains&item=fapar",
-          },
-        ],
+        id: "rice-chiura",
+        slug: "rice-chiura",
+        label: "Himalayan Rice & Chiura",
+        link: "/category/rice-chiura",
       },
       {
-        label: "Himalayan Herbs & Spices",
-        link: "/products?category=spices",
-        subChild: [
-          {
-            label: "Timur (Sichuan Pepper)",
-            link: "/products?category=spices&item=timur",
-          },
-          {
-            label: "Highland Turmeric",
-            link: "/products?category=spices&item=turmeric",
-          },
-          {
-            label: "Organic Masala Blends",
-            link: "/products?category=spices&item=masala",
-          },
-        ],
+        id: "flour",
+        slug: "flour",
+        label: "Organic Flour & Atta",
+        link: "/category/flour",
       },
       {
-        label: "Pure Ghee & Honey",
-        link: "/products?category=ghee-honey",
-        subChild: [
-          {
-            label: "A2 Cow & Yak Ghee",
-            link: "/products?category=ghee-honey&item=ghee",
-          },
-          {
-            label: "Wild Himalayan Honey",
-            link: "/products?category=ghee-honey&item=honey",
-          },
-        ],
+        id: "snacks",
+        slug: "snacks",
+        label: "Traditional Snacks",
+        link: "/category/snacks",
+      },
+      {
+        id: "breakfast",
+        slug: "breakfast",
+        label: "Breakfast Combos",
+        link: "/category/breakfast",
       },
     ],
   },
   {
-    label: "About us",
-    link: "/about-us",
+    id: "grains",
+    slug: "grains",
+    label: "Organic Grains & Pulses",
+    link: "/category/grains",
+    subChild: [
+      {
+        id: "lentils",
+        slug: "lentils",
+        label: "Black & Red Lentils",
+        link: "/category/lentils",
+      },
+      {
+        id: "beans",
+        slug: "beans",
+        label: "Highland Beans (Simi)",
+        link: "/category/beans",
+      },
+      {
+        id: "kodo",
+        slug: "kodo",
+        label: "Kodo (Finger Millet)",
+        link: "/category/kodo",
+      },
+      {
+        id: "fapar",
+        slug: "fapar",
+        label: "Buckwheat (Fapar)",
+        link: "/category/fapar",
+      },
+    ],
   },
   {
-    label: "Contact us",
-    link: "/contact-us",
+    id: "spices",
+    slug: "spices",
+    label: "Himalayan Herbs & Spices",
+    link: "/category/spices",
+    subChild: [
+      {
+        id: "timur",
+        slug: "timur",
+        label: "Timur (Sichuan Pepper)",
+        link: "/category/timur",
+      },
+      {
+        id: "turmeric",
+        slug: "turmeric",
+        label: "Highland Turmeric",
+        link: "/category/turmeric",
+      },
+      {
+        id: "masala",
+        slug: "masala",
+        label: "Organic Masala Blends",
+        link: "/category/masala",
+      },
+    ],
+  },
+  {
+    id: "ghee-honey",
+    slug: "ghee-honey",
+    label: "Pure Ghee & Honey",
+    link: "/category/ghee-honey",
+    subChild: [
+      {
+        id: "ghee",
+        slug: "ghee",
+        label: "A2 Cow & Yak Ghee",
+        link: "/category/ghee",
+      },
+      {
+        id: "honey",
+        slug: "honey",
+        label: "Wild Himalayan Honey",
+        link: "/category/honey",
+      },
+    ],
   },
 ];
+
+function mapApiCategoriesToSubMenu(records?: ApiCategoryNode[]): SubMenuItem[] {
+  if (!Array.isArray(records) || records.length === 0) {
+    return [];
+  }
+
+  const activeRecords = records.filter(
+    (node) => !node.status || node.status === "ACTIVE",
+  );
+
+  return activeRecords.map((parent) => {
+    const activeChildren = (parent.children ?? []).filter(
+      (child) => !child.status || child.status === "ACTIVE",
+    );
+
+    const subChild: SubChildItem[] = activeChildren.map((child) => ({
+      id: child.id,
+      slug: child.slug,
+      label: child.name,
+      link: `/category/${encodeURIComponent(child.id)}`,
+    }));
+
+    return {
+      id: parent.id,
+      slug: parent.slug,
+      label: parent.name,
+      link: `/category/${encodeURIComponent(parent.id)}`,
+      subChild: subChild.length > 0 ? subChild : undefined,
+    };
+  });
+}
 
 const NavBar = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -770,6 +646,32 @@ const NavBar = () => {
   const [openParent, setOpenParent] = useState<string | null>(null);
   const [activeSubIndex, setActiveSubIndex] = useState(0);
   const [openMobileSub, setOpenMobileSub] = useState<string | null>(null);
+
+  const { data } = useGetServiceList();
+
+  const navList: NavItem[] = useMemo(() => {
+    const apiRecords: ApiCategoryNode[] | undefined = data?.data?.records;
+    const mappedCategories = mapApiCategoriesToSubMenu(apiRecords);
+
+    return [
+      {
+        label: "Products",
+        link: "/products",
+        subMenu:
+          mappedCategories.length > 0
+            ? mappedCategories
+            : fallbackProductSubMenu,
+      },
+      {
+        label: "About us",
+        link: "/about-us",
+      },
+      {
+        label: "Contact us",
+        link: "/contact-us",
+      },
+    ];
+  }, [data]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -900,7 +802,7 @@ const NavBar = () => {
                     const isActive = idx === activeSubIndex;
                     return (
                       <li
-                        key={sub.label}
+                        key={sub.id || sub.label}
                         onMouseEnter={() => setActiveSubIndex(idx)}
                       >
                         <Link
@@ -945,7 +847,7 @@ const NavBar = () => {
                 {currentSub.subChild && currentSub.subChild.length > 0 ? (
                   <ul className="grid grid-cols-2 gap-2">
                     {currentSub.subChild.map((child) => (
-                      <li key={child.label}>
+                      <li key={child.id || child.label}>
                         <Link
                           href={child.link}
                           onClick={() => setOpenParent(null)}
@@ -1002,7 +904,7 @@ const NavBar = () => {
 
                           return (
                             <li
-                              key={sub.label}
+                              key={sub.id || sub.label}
                               className="rounded-lg bg-white/5 p-1.5"
                             >
                               <div className="flex items-center justify-between">
@@ -1036,7 +938,7 @@ const NavBar = () => {
                               {hasGrandChildren && isSubExpanded && (
                                 <ul className="mt-1 space-y-1 border-t border-white/10 pt-1.5 pl-3">
                                   {sub.subChild!.map((child) => (
-                                    <li key={child.label}>
+                                    <li key={child.id || child.label}>
                                       <Link
                                         href={child.link}
                                         onClick={() => setMobileOpen(false)}

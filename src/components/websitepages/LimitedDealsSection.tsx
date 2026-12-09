@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import ProductCard, { ProductCardData } from "../common/ProductCard";
+import { useGetProductList } from "@/src/hooks/useProductList";
 
 export const LIMITED_DEALS_PRODUCTS: ProductCardData[] = [
   {
@@ -138,6 +139,7 @@ const LimitedDealsSection: React.FC<LimitedDealsSectionProps> = ({
   const [isPaused, setIsPaused] = useState(false);
   const [isTransitioning, setIsTransitioning] = useState(false);
 
+  const { data } = useGetProductList(true);
   const totalSlides = Math.max(1, Math.ceil(products.length / itemsPerSlide));
   const safeSlide = Math.min(slideIndex, totalSlides - 1);
 

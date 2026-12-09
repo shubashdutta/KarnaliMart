@@ -1,5 +1,6 @@
 "use client";
 
+import { useGetServiceList } from "@/src/hooks/useCategory";
 import React from "react";
 
 export interface NavTabItem {

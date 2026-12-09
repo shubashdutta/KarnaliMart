@@ -22,7 +22,7 @@ export default function HomePage() {
       <OriginShowcaseSection />
 
       <div className="relative z-30 w-full bg-white">
-        <TasteDifferenceSection />
+        {/* <TasteDifferenceSection /> */}
         <PromoBannersSection />
         <NewProductsSection />
 
