@@ -110,10 +110,9 @@ const KarnaliFooter: React.FC<KarnaliFooterProps> = ({
       aria-label="Karnali Mart footer"
       className="w-full overflow-hidden bg-[#00652c] font-sans text-white"
     >
-      {/* Top Newsletter Strip */}
       <div className="border-b border-white/15 px-4 py-8 sm:px-8">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-5 md:flex-row md:items-center">
-          <div>
+          <div className="min-w-0">
             <h2 className="text-xl font-bold tracking-tight text-white sm:text-2xl">
               Sign Up To Get Updates
             </h2>
@@ -130,12 +129,12 @@ const KarnaliFooter: React.FC<KarnaliFooterProps> = ({
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter Your Email Address..."
               aria-label="Enter Your Email Address"
-              className="h-11 flex-1 rounded-full bg-[#DCEAD9]/20 px-5 text-sm text-white placeholder:text-white/75 ring-1 ring-white/35 transition focus:bg-[#DCEAD9]/25 focus:outline-none focus:ring-2 focus:ring-[#F5F9F6]"
+              className="h-12 w-full min-w-0  rounded-full bg-[#DCEAD9]/20 px-4 sm:px-5 text-sm text-white placeholder:text-white/75 ring-1 ring-white/35 transition focus:bg-[#DCEAD9]/25 focus:outline-none focus:ring-2 focus:ring-[#F5F9F6]"
             />
             <button
               type="submit"
               disabled={submitting}
-              className="h-11 shrink-0 cursor-pointer rounded-full bg-[#DCEAD9] px-7 text-sm font-bold text-[#143625] shadow-sm transition hover:bg-[#F5F9F6] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
+              className="h-12 w-full sm:w-auto shrink-0 cursor-pointer rounded-full bg-[#DCEAD9] px-7 text-sm font-bold text-[#143625] shadow-sm transition hover:bg-[#F5F9F6] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {submitting ? "Saving..." : "Subscribe"}
             </button>
